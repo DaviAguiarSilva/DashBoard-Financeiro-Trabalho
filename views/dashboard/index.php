@@ -36,24 +36,13 @@ $statusMeta = [
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="css/style.css">
-    <title>Dashboard Financeiro</title>
+    <title>Dashboard | Equilibra</title>
 
 </head>
 
 <body>
 
-<header>
-    <div>
-        <h2>Finance Dashboard</h2>
-        <p>Olá, <?= e($usuarioNome) ?>!</p>
-    </div>
-
-    <!-- Logout por POST com token CSRF -->
-    <form method="POST" action="<?= e(url('logout')) ?>">
-        <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
-        <button type="submit" class="sair">Sair</button>
-    </form>
-</header>
+<?php require __DIR__ . '/../partials/topo.php'; ?>
 
 <main>
 
@@ -66,8 +55,8 @@ $statusMeta = [
     <h1>Visão geral</h1>
     <p>Resumo financeiro de <?= e($mesAtual) ?></p>
     <div class="acoes">
-        <a href="index.php?rota=lancamento_novo&tipo=receita" class="btn btn-receita">+ Nova receita</a>
-        <a href="index.php?rota=lancamento_novo&tipo=despesa" class="btn btn-despesa">+ Nova despesa</a>
+        <a href="<?= e(url('lancamento_novo', ['tipo' => 'receita'])) ?>" class="btn btn-receita">+ Nova receita</a>
+        <a href="<?= e(url('lancamento_novo', ['tipo' => 'despesa'])) ?>" class="btn btn-despesa">+ Nova despesa</a>
     </div>
 
     <div class="cards">
@@ -170,7 +159,10 @@ $statusMeta = [
 
     <section class="secao">
 
-        <h2>Lançamentos recentes</h2>
+        <h2>
+            Lançamentos recentes
+            <a href="<?= e(url('lancamentos')) ?>" class="link-secao">Ver todos →</a>
+        </h2>
 
         <?php if (empty($lancamentosRecentes)): ?>
 
@@ -186,6 +178,7 @@ $statusMeta = [
                     <th>Data</th>
                     <th>Tipo</th>
                     <th>Valor</th>
+                    <th>Ações</th>
                 </tr>
                 </thead>
 
@@ -199,6 +192,17 @@ $statusMeta = [
                         <td class="<?= $item['tipo'] === 'receita' ? 'receita' : 'despesa' ?>">
                             <?= e(dinheiro($item['valor'])) ?>
                         </td>
+                        <td class="acoes-tabela">
+                            <a href="<?= e(url('lancamento_editar', ['id' => $item['id']])) ?>" class="btn-link">Editar</a>
+
+                            <form method="POST" action="<?= e(url('lancamento_excluir')) ?>"
+                                  data-titulo="Excluir lançamento"
+                                  data-confirmar="<?= e('"' . $item['descricao'] . '" (' . dinheiro($item['valor']) . ') será excluído. Essa ação não pode ser desfeita.') ?>">
+                                <input type="hidden" name="csrf_token" value="<?= e($csrf) ?>">
+                                <input type="hidden" name="id" value="<?= (int) $item['id'] ?>">
+                                <button type="submit" class="btn-link perigo">Excluir</button>
+                            </form>
+                        </td>
                     </tr>
                 <?php endforeach; ?>
                 </tbody>
@@ -209,6 +213,9 @@ $statusMeta = [
     </section>
 
 </main>
+
+<!-- Caixa de confirmação usada nos botões Excluir -->
+<script src="js/confirmar.js"></script>
 
 <!-- Chart.js (gráficos) -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>

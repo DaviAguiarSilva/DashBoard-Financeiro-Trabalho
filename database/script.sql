@@ -1,5 +1,5 @@
 -- database/script.sql
--- Cria o banco de dados e as tabelas do Dashboard de Controle Financeiro.
+-- Cria o banco de dados e as tabelas do Equilibra (dashboard de controle financeiro).
 -- Importe este arquivo pelo phpMyAdmin (aba "Importar" ou "SQL").
 
 CREATE DATABASE IF NOT EXISTS financeiro

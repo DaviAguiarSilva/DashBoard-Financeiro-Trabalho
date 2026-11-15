@@ -34,18 +34,22 @@ require_once __DIR__ . '/models/Usuario.php';
 require_once __DIR__ . '/models/Categoria.php';
 require_once __DIR__ . '/models/Lancamento.php';
 require_once __DIR__ . '/models/Meta.php';
-require_once __DIR__ . '/controllers/LancamentoController.php';
 
 require_once __DIR__ . '/controllers/AuthController.php';
 require_once __DIR__ . '/controllers/DashboardController.php';
+require_once __DIR__ . '/controllers/LancamentoController.php';
+require_once __DIR__ . '/controllers/CategoriaController.php';
+require_once __DIR__ . '/controllers/MetaController.php';
 
 // 5. Identificar a rota solicitada (sem rota: dashboard se logado, senão login)
 $rota = $_GET['rota'] ?? (empty($_SESSION['usuario_id']) ? 'login' : 'dashboard');
 
 // 6. Criar os Controllers
-$auth      = new AuthController($pdo);
-$dashboard = new DashboardController($pdo);
+$auth       = new AuthController($pdo);
+$dashboard  = new DashboardController($pdo);
 $lancamento = new LancamentoController($pdo);
+$categoria  = new CategoriaController($pdo);
+$meta       = new MetaController($pdo);
 
 // 7. Direcionar para a página correspondente
 switch ($rota) {
@@ -66,13 +70,64 @@ switch ($rota) {
         $dashboard->index();
         break;
 
+    // Lançamentos
+    case 'lancamentos':
+        $lancamento->index();
+        break;
+
     case 'lancamento_novo':
         $lancamento->novo();
         break;
 
     case 'lancamento_salvar':
         $lancamento->salvar();
-        break;    
+        break;
+
+    case 'lancamento_editar':
+        $lancamento->editar();
+        break;
+
+    case 'lancamento_atualizar':
+        $lancamento->atualizar();
+        break;
+
+    case 'lancamento_excluir':
+        $lancamento->excluir();
+        break;
+
+    // Categorias
+    case 'categorias':
+        $categoria->index();
+        break;
+
+    case 'categoria_salvar':
+        $categoria->salvar();
+        break;
+
+    case 'categoria_atualizar':
+        $categoria->atualizar();
+        break;
+
+    case 'categoria_excluir':
+        $categoria->excluir();
+        break;
+
+    // Metas
+    case 'metas':
+        $meta->index();
+        break;
+
+    case 'meta_salvar':
+        $meta->salvar();
+        break;
+
+    case 'meta_atualizar':
+        $meta->atualizar();
+        break;
+
+    case 'meta_excluir':
+        $meta->excluir();
+        break;
 
     default:
         http_response_code(404);

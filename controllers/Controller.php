@@ -85,6 +85,15 @@ abstract class Controller
         }
     }
 
+    /** Aceita só POST com token CSRF válido. Um GET (ex.: link digitado) volta para o dashboard. */
+    protected function exigirPost(): void
+    {
+        if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
+            $this->redirect('dashboard');
+        }
+        $this->exigirCsrf();
+    }
+
     // ----------------------------------------------------------- Entradas
 
     /** Lê um campo de texto do POST, sem espaços nas pontas. */

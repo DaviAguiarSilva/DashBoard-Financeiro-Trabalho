@@ -156,7 +156,168 @@ input, select {
 .botoes { display: flex; gap: 12px; margin-top: 25px; }
 .botoes .btn { flex: 1; }
 
+/* ---------- Menu (views/partials/topo.php) ---------- */
+.menu { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+
+.menu a {
+    padding: 9px 14px;
+    color: #334155;
+    text-decoration: none;
+    border-radius: 7px;
+}
+.menu a:hover  { background: #f1f5f9; }
+.menu a.ativo  { background: #dbeafe; color: #1d4ed8; font-weight: bold; }
+.menu form     { margin-left: 6px; }
+
+/* ---------- Botões extras ---------- */
+.btn-primario   { background: #2563eb; }
+.btn-primario:hover { background: #1d4ed8; }
+.btn-perigo     { background: #dc2626; }
+
+/* Botão com cara de link, usado nas tabelas (Editar / Excluir) */
+.btn-link {
+    padding: 0;
+    background: none;
+    border: none;
+    color: #2563eb;
+    font-size: 15px;
+    cursor: pointer;
+    text-decoration: none;
+}
+.btn-link:hover { text-decoration: underline; }
+.btn-link.perigo { color: #dc2626; }
+
+.acoes-tabela { white-space: nowrap; }
+.acoes-tabela form { display: inline; margin-left: 12px; }
+
+/* ---------- Telas de cadastro (categorias e metas) ---------- */
+.titulo-pagina { margin: 0 0 5px; }
+.subtitulo-pagina { margin: 0; color: #64748b; }
+
+/* Formulário à esquerda, lista à direita */
+.grade-2 {
+    display: grid;
+    grid-template-columns: minmax(260px, 360px) 1fr;
+    gap: 25px;
+    align-items: start;
+}
+.grade-2 .secao { margin-top: 25px; }
+
+.secao h2 { margin-top: 0; }
+.secao form label:first-of-type { margin-top: 0; }
+
+/* Opções de rádio (receita / despesa) lado a lado */
+.opcoes-radio { display: flex; gap: 20px; }
+.opcoes-radio label {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0;
+    color: #1e293b;
+    cursor: pointer;
+}
+.opcoes-radio input { width: auto; }
+
+/* Etiqueta de tipo nas listas */
+.tag {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: bold;
+}
+.tag-receita { background: #dcfce7; color: #166534; }
+.tag-despesa { background: #fee2e2; color: #991b1b; }
+
+/* Navegação entre meses (tela de metas) */
+.mes-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+.mes-nav a {
+    padding: 8px 14px;
+    background: white;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    color: #334155;
+    text-decoration: none;
+}
+.mes-nav a:hover { background: #f1f5f9; }
+.mes-nav strong  { font-size: 18px; min-width: 150px; text-align: center; }
+
+.texto-ajuda { margin: 8px 0 0; font-size: 14px; color: #64748b; }
+
+.meta-acoes { margin-top: 8px; }
+.meta-acoes form { display: inline; margin-left: 12px; }
+
+/* ---------- Filtros da lista de lançamentos ---------- */
+.filtros {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    align-items: end;
+}
+.filtros label { margin-top: 0; }
+.filtro-botoes { display: flex; gap: 10px; }
+.filtro-botoes .btn { flex: 1; padding: 12px; }
+
+.link-secao { float: right; font-size: 15px; font-weight: normal; }
+
+/* ---------- Caixa de confirmação (js/confirmar.js) ---------- */
+.confirmacao {
+    width: 90%;
+    max-width: 400px;
+    padding: 28px;
+    border: none;
+    border-radius: 14px;
+    background: white;
+    color: #1e293b;
+    text-align: center;
+    box-shadow: 0 20px 50px #0000002e;
+}
+
+/* Fundo escurecido atrás da caixa */
+.confirmacao::backdrop {
+    background: #0f172a80;
+    backdrop-filter: blur(2px);
+}
+
+.confirmacao[open] { animation: aparecer .15s ease-out; }
+
+@keyframes aparecer {
+    from { opacity: 0; transform: translateY(8px) scale(.97); }
+    to   { opacity: 1; transform: none; }
+}
+
+.confirmacao-icone {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 52px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    background: #fee2e2;
+    color: #dc2626;
+    font-size: 26px;
+    font-weight: bold;
+}
+
+.confirmacao-titulo { margin: 0 0 8px; font-size: 20px; }
+.confirmacao-texto  { margin: 0 0 24px; color: #64748b; line-height: 1.5; }
+
+.confirmacao-botoes { display: flex; gap: 12px; }
+.confirmacao-botoes .btn { flex: 1; }
+
+.btn:focus-visible { outline: 3px solid #93c5fd; outline-offset: 2px; }
+
 /* ---------- Responsivo ---------- */
+@media (max-width: 800px) {
+    .grade-2 { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+}
+
 @media (max-width: 600px) {
     main { padding: 20px 4%; }
     .graficos { grid-template-columns: 1fr; }

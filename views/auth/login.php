@@ -9,9 +9,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | Finance Dashboard</title>
+    <title>Login | Equilibra</title>
     <link rel="stylesheet" href="css/style.css">
-    
 
     <style>
         * {
@@ -115,7 +114,7 @@
 
 <div class="container">
 
-    <h1>Finance Dashboard</h1>
+    <h1>Equilibra</h1>
     <p>Entre na sua conta para continuar.</p>
 
     <?php if (!empty($flash)): ?>
